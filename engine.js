@@ -376,6 +376,52 @@
     if (handled) { event.preventDefault(); hideHint(); }
   });
 
+  const audio = document.getElementById('background-audio');
+  const audioButton = document.getElementById('audio-button');
+
+  if (audio && audioButton) {
+    audio.volume = 0.5;
+
+    function updateAudioButton(isPlaying) {
+      audioButton.textContent = isPlaying ? '♫' : '♪';
+      audioButton.setAttribute('aria-pressed', String(isPlaying));
+      audioButton.setAttribute('aria-label', isPlaying ? 'Desativar música' : 'Ativar música');
+      audioButton.title = isPlaying ? 'Desativar música' : 'Ativar música';
+    }
+
+    async function startAudio() {
+      try {
+        await audio.play();
+        updateAudioButton(true);
+        return true;
+      } catch (error) {
+        updateAudioButton(false);
+        return false;
+      }
+    }
+
+    audioButton.addEventListener('click', async () => {
+      if (audio.paused) {
+        await startAudio();
+      } else {
+        audio.pause();
+        updateAudioButton(false);
+      }
+    });
+
+    audio.addEventListener('pause', () => updateAudioButton(false));
+    audio.addEventListener('play', () => updateAudioButton(true));
+
+    startAudio();
+
+    const startOnInteraction = () => {
+      if (audio.paused) startAudio();
+    };
+
+    document.addEventListener('pointerdown', startOnInteraction);
+    document.addEventListener('keydown', startOnInteraction);
+  }
+
   document.getElementById('fullscreen-button').addEventListener('click', async () => {
     try {
       if (!document.fullscreenElement) await document.querySelector('.tour').requestFullscreen();

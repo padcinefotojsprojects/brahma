@@ -9,6 +9,7 @@
 </head>
 <body>
   <main class="tour" aria-label="Tour virtual panorâmico 360 graus">
+    <audio id="background-audio" src="samba.mp3" loop preload="auto"></audio>
     <canvas id="tour-canvas" aria-label="Visualização panorâmica. Arraste para olhar ao redor."></canvas>
 
     <div class="loading" id="loading" role="status">Carregando panorama…</div>
@@ -19,7 +20,8 @@
         <span class="brand-mark" aria-hidden="true">360</span>
         <div><strong>Tour virtual</strong><span id="status-text">Panorama interativo</span></div>
       </div>
-      <button class="icon-button" id="fullscreen-button" type="button" aria-label="Ativar tela cheia" title="Tela cheia">⛶</button>
+      <button class="icon-button" id="audio-button" type="button" aria-label="Ativar música" title="Ativar música">♫</button>
+<button class="icon-button" id="fullscreen-button" type="button" aria-label="Ativar tela cheia" title="Tela cheia">⛶</button>
     </header>
 
     <div class="hint" id="hint">Arraste para olhar ao redor</div>
